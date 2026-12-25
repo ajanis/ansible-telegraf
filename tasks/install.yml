@@ -3,16 +3,6 @@
   ansible.builtin.include_tasks:
     file: wait_for_locks.yml
 
-# - name: install | Include RHEL tasks
-#   ansible.builtin.include_tasks:
-#     file: install-redhat.yml
-#   when: ansible_os_family == "RedHat"
-
-# - name: install | Include Debian tasks
-#   ansible.builtin.include_tasks:
-#     file: install-debian.yml
-#   when: ansible_os_family == "Debian"
-
 - name: install | Install dependencies
   ansible.builtin.package:
     name: "{{ telegraf_dep_pkgs }}"
@@ -21,9 +11,9 @@
 - name: install | Configure InfluxData Repository [RHEL]
   ansible.builtin.yum_repository:
     name: influxdata
-    baseurl: "{{ telegraf_influxdata_base_url }}/stable/\\$basearch/main"
+    baseurl: "{{ telegraf_influxdata_rpm_url }}"
     description: InfluxData Repository - Stable
-    gpgkey: "{{ telegraf_influxdata_base_url }}/influxdata-archive.key"
+    gpgkey: "{{ telegraf_influxdata_gpgkey_url }}"
     enabled: true
     state: present
   when:
@@ -35,10 +25,10 @@
     types: deb
     enabled: true
     state: present
-    uris: "{{ telegraf_influxdata_base_url }}/debian"
+    uris: "{{ telegraf_influxdata_deb_url }}"
     suites: stable
     components: main
-    signed_by: "{{ telegraf_influxdata_base_url }}/influxdata-archive.key"
+    signed_by: "{{ telegraf_influxdata_gpgkey_url }}"
   when:
     - ansible_os_family == "Debian"
 

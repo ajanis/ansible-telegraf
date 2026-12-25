@@ -7,7 +7,7 @@
       {% endfor %}
     mode: "0600"
     owner: root
-    dest: /etc/default/telegraf
+    dest: /etc/default/{{ telegraf_package_name | default('telegraf') }}"
   notify:
     - Restart Telegraf
 

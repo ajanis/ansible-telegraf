@@ -34,7 +34,7 @@
 
 - name: install | Install telegraf package
   ansible.builtin.package:
-    name: telegraf
+    name: "{{ telegraf_package_name | default('telegraf') }}"
     state: present
     update_cache: true
 
@@ -44,7 +44,7 @@
   block:
     - name: install | Create telegraf service.d directory
       ansible.builtin.file:
-        path: /etc/systemd/system/telegraf.service.d
+        path: /etc/systemd/system/{{ telegraf_package_name | default('telegraf') }}.service.d
         state: directory
         mode: "0755"
       when:
@@ -53,7 +53,7 @@
     - name: install | Copy telegraf override configuration
       ansible.builtin.template:
         src: systemd/system/telegraf.service.d/override.conf.j2
-        dest: /etc/systemd/system/telegraf.service.d/override.conf
+        dest: /etc/systemd/system/{{ telegraf_package_name | default('telegraf') }}.service.d/override.conf
         mode: "0755"
       when:
         - telegraf_runas_user != "telegraf"
@@ -62,5 +62,5 @@
 
 - name: install | Enable Telegraf service
   ansible.builtin.service:
-    name: telegraf
+    name: "{{ telegraf_package_name | default('telegraf') }}"
     enabled: true

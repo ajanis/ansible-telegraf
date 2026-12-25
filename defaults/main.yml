@@ -1,5 +1,5 @@
 ---
-
+telegraf_package_name: telegraf
 telegraf_influxdata_base_url: https://repos.influxdata.com
 telegraf_influxdata_rpm_url: "{{ telegraf_influxdata_base_url }}/stable/\\$basearch/main"
 telegraf_influxdata_deb_url: "{{ telegraf_influxdata_base_url }}/debian"

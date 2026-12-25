@@ -3,6 +3,8 @@
 telegraf_influxdata_base_url: https://repos.influxdata.com
 telegraf_influxdata_rpm_url: "{{ telegraf_influxdata_base_url }}/stable/\\$basearch/main"
 telegraf_influxdata_deb_url: "{{ telegraf_influxdata_base_url }}/debian"
+telegraf_influxdata_deb_components: main
+telegraf_influxdata_deb_suite: stable
 telegraf_influxdata_gpgkey_url: "{{ telegraf_influxdata_base_url }}/influxdata-archive.key"
 telegraf_enable_snmp: false
 # If yes, service will be started. Will not be started if set to no.
